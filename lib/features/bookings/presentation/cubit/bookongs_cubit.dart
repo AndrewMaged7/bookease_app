@@ -26,6 +26,8 @@ class BookingsCubit extends Cubit<DetailsState> {
   String time = "Not Selected";
   String initMyBooking = "upcoming";
   String serviceId = "";
+  bool disableTimeSlot = false;
+
   int index = 0;
   BookingsCubit(
     this.getSpecialistsUseCase,
@@ -127,4 +129,10 @@ class BookingsCubit extends Cubit<DetailsState> {
       },
     );
   }
+
+  void isDisableTimeSlot() {
+    disableTimeSlot = true;
+    emit(DisableTimeSlot());
+  }
+
 }

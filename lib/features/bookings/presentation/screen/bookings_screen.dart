@@ -122,7 +122,7 @@ class BookingsScreen extends StatelessWidget {
                             label: "${slot.label}",
                             status: isPast
                                 ? "Past"
-                                : slot.isBooked == true
+                                : slot.isBooked == true || cubit.disableTimeSlot == true
                                 ? "Booked"
                                 : isSelected
                                 ? "Selected"
@@ -167,6 +167,7 @@ class BookingsScreen extends StatelessWidget {
                   }
                   return CustomButton(
                     onClick: () {
+                      cubit.isDisableTimeSlot();
                       cubit.confirmBooking(
                         specialistId:
                             "${cubit.specialistsModel?.data?.first.sId}",

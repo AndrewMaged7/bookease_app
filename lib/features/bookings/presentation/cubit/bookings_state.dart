@@ -35,4 +35,5 @@ final class SelectMyBookingsError extends DetailsState {
 
 final class DateChanged extends DetailsState {}
 final class TimeChanged extends DetailsState {}
+final class DisableTimeSlot extends DetailsState {}
 
